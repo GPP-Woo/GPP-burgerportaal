@@ -16,7 +16,8 @@
       </utrecht-paragraph>
 
       <utrecht-paragraph v-else-if="status === 'open'">
-        <em>
+        <em v-if="isAnder">U kunt de documenten hieronder inzien.</em>
+        <em v-else>
           U kunt de documenten hieronder inzien. U kunt hierop een
           {{ inzageProcedure.beschikbaarRechtsmiddel }} indienen tot en met
           {{ formatDate(inzageProcedure.datumEindeInzagetermijn) }}.
@@ -25,7 +26,7 @@
 
       <utrecht-paragraph v-else><em>De reactietermijn is helaas verstreken.</em></utrecht-paragraph>
 
-      <ul role="list" class="utrecht-link-list utrecht-link-list--html-ul">
+      <ul v-if="hasLinks" role="list" class="utrecht-link-list utrecht-link-list--html-ul">
         <li v-if="inzageProcedure.urlBekendmaking" class="utrecht-link-list__item">
           <utrecht-link external :href="inzageProcedure.urlBekendmaking" class="gpp-woo-link--icon">
             <utrecht-icon icon="angle-right" class="utrecht-link-list__item--style-type" />
@@ -38,10 +39,7 @@
           </utrecht-link>
         </li>
 
-        <li
-          v-if="status === 'open' && inzageProcedure.urlReactieformulier"
-          class="utrecht-link-list__item"
-        >
+        <li v-if="showReactieLink" class="utrecht-link-list__item">
           <utrecht-link
             external
             :href="inzageProcedure.urlReactieformulier"
@@ -49,7 +47,8 @@
           >
             <utrecht-icon icon="angle-right" class="utrecht-link-list__item--style-type" />
 
-            Dien {{ inzageProcedure.beschikbaarRechtsmiddel }} in
+            <template v-if="isAnder">Verzet u tegen het besluit</template>
+            <template v-else>Dien {{ inzageProcedure.beschikbaarRechtsmiddel }} in</template>
 
             <span class="visually-hidden">(externe link)</span>
 
@@ -66,9 +65,13 @@ import { computed } from "vue";
 import { formatDate, todayIsoDate } from "@/helpers";
 import UtrechtSpotlightSection from "@/components/UtrechtSpotlightSection.vue";
 import UtrechtIcon from "@/components/UtrechtIcon.vue";
-import type { InzageProcedure } from "./types";
+import { BeschikbaarRechtsmiddel, type InzageProcedure } from "./types";
 
 const { inzageProcedure } = defineProps<{ inzageProcedure: InzageProcedure }>();
+
+const isAnder = computed(
+  () => inzageProcedure.beschikbaarRechtsmiddel === BeschikbaarRechtsmiddel.ander
+);
 
 const status = computed<"scheduled" | "open" | "closed">(() => {
   const today = todayIsoDate();
@@ -77,6 +80,12 @@ const status = computed<"scheduled" | "open" | "closed">(() => {
   if (today > inzageProcedure.datumEindeInzagetermijn) return "closed";
   return "open";
 });
+
+const showReactieLink = computed(
+  () => status.value === "open" && !!inzageProcedure.urlReactieformulier
+);
+
+const hasLinks = computed(() => !!inzageProcedure.urlBekendmaking || showReactieLink.value);
 </script>
 
 <style lang="scss" scoped>
