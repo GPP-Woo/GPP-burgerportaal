@@ -14,11 +14,17 @@ export type Publicatie = {
   inzageProcedure?: InzageProcedure | null;
 };
 
+export const BeschikbaarRechtsmiddel = Object.freeze({
+  zienswijze: "zienswijze",
+  bezwaar: "bezwaar",
+  ander: "ander"
+});
+
 export type InzageProcedure = {
   uuid: string;
   urlBekendmaking?: string | null;
   toelichting: string;
-  beschikbaarRechtsmiddel: string;
+  beschikbaarRechtsmiddel: keyof typeof BeschikbaarRechtsmiddel;
   urlReactieformulier?: string | null;
   datumBeginInzagetermijn: string;
   datumEindeInzagetermijn: string;
