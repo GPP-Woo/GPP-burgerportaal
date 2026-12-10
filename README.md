@@ -76,6 +76,7 @@ De analytics-tool kan worden ingesteld via de beheeromgeving. Er kan gekozen wor
 | Geen         | Er wordt geen analytics-tool gebruikt      |
 | Matomo       | Gegevens worden naar Matomo gestuurd       |
 | Plausible CE | Gegevens worden naar Plausible CE gestuurd |
+| Siteimprove  | Gegevens worden naar Siteimprove gestuurd  |
 
 Bij Matomo zijn de volgende gegevens verplicht:
 
@@ -92,6 +93,8 @@ Bij Plausible CE zijn de volgende gegevens verplicht:
 | Script-ID                      | De bestandsnaam van het Plausible-script zonder `.js`: begint met `pa-`, gevolgd door letters, cijfers, `_` of `-` (`pa-AbC123`)   |
 
 Het script-ID staat in het snippet dat Plausible geeft (`.../js/pa-AbC123.js`) en is gekoppeld aan de website in Plausible. Dit vereist een Plausible CE-versie met deze scripts.
+
+Bij Siteimprove is alleen het account-ID verplicht (een getal). Er is geen URL-veld: Siteimprove is een vaste online dienst en het scriptadres (`https://siteimproveanalytics.com`) staat vast in de code. Het beheerscherm toont dit adres alleen ter informatie.
 
 Er wordt alleen gevalideerd of de gegevens een geldig formaat hebben, niet of de instantie bereikbaar is. Wordt "Geen" gekozen, dan worden de eerder opgeslagen gegevens verwijderd. Wijzigingen kunnen tot enkele minuten duren voordat ze overal doorwerken. Een bezoeker die het portaal al open heeft, behoudt de oude instelling en een reeds geladen trackingscript blijft actief tot de volgende volledige paginalading (verversen of opnieuw openen van het portaal). Houd hier rekening mee als de analytics-tool om privacyredenen wordt ontkoppeld.
 
@@ -123,7 +126,20 @@ Een klik op een downloadknop (op de detailpagina van een publicatie of een docum
 - De link-tracking van de tool blijft uit, zodat één klik precies één verzoek is. Alleen het pad van het document en de publicatie wordt verstuurd, zonder queryparameters of hash.
 - Plausible CE: custom events `document_gedownload` en `document_bekeken` met de properties `titel`, `bestandsnaam`, `bestandstype`, `document` en `publicatie`. Deze goals en properties moeten in Plausible eerst onder Site Settings worden toegevoegd.
 - Matomo: `trackEvent` met categorie `Document` en actie `Gedownload` of `Bekeken`. De event name bevat `titel | bestandsnaam | document-URL | publicatie-URL`.
-- Siteimprove: nog niet ondersteund, er wordt niets verstuurd.
+
+#### Siteimprove (basisimplementatie)
+
+> [!WARNING]
+> **Schakel "Cookieless Tracking" eerst in het Siteimprove-account in** (Analytics → Analytics Settings → Cookieless Tracking → Enable). Het portaal kan dit niet afdwingen: zonder deze instelling plaatst Siteimprove cookies, en is mogelijk een cookiebanner nodig.
+
+Siteimprove is bewust een basisimplementatie, zonder de maatregelen die voor Matomo en Plausible CE gelden:
+
+- Het portaal laadt het standaardscript van het account (`js/siteanalyze_<account-ID>.js`). Het script registreert de eerste paginaweergave zelf, **inclusief queryparameters en hash**. Voor volgende navigaties binnen het portaal stuurt het portaal een `trackdynamic` met alleen het pad (ook voor de referrer), omdat het script een single-page-applicatie anders niet volgt.
+- Er is **geen masking** van zoektermen en geen aparte zoek- of documentmeting (`trackSearch` en `trackDocument` doen niets). Zoektermen in de URL van de eerste paginaweergave kunnen dus bij Siteimprove terechtkomen.
+- Er wordt niet gecontroleerd op dubbele registratie.
+- Het standaardscript van Siteimprove houdt zelf klikken op links en downloads bij. Het portaal schakelt dit niet uit en kan dat ook niet: dit is alleen aan te passen in het Siteimprove-account.
+- Het script wordt bij het openen van het portaal geladen, ook als dat via een beheerscherm gebeurt. Navigaties naar beheerschermen worden daarna niet meer meegestuurd. De eerste paginaweergave van het script zelf kan het portaal niet onderdrukken.
+- Het scriptadres en de dataverzending (`*.siteimproveanalytics.io`) worden automatisch aan de Content Security Policy toegevoegd.
 
 Zie de [handleiding](docs/handleiding/index.rst) voor het instellen van analytics via de beheeromgeving.
 

@@ -130,19 +130,26 @@ Op het beheerscherm kan onder het menu-item "Analytics" de analytics-tool voor h
    - URL van de Plausible-instantie: het adres van de Plausible-omgeving van de organisatie. Dit moet beginnen met ``https://``, een domeinnaam bevatten (dus geen IP-adres) en mag geen gebruikersgegevens bevatten.
    - Script-ID: de bestandsnaam van het Plausible-script, zonder ``.js``. Deze begint met ``pa-``, bijvoorbeeld ``pa-AbC123``, en staat in het snippet dat Plausible bij de website toont (``.../js/pa-AbC123.js``). Dit werkt alleen met een Plausible CE-versie die deze scripts levert.
 
+- Siteimprove
+   Bij deze keuze is alleen het account-ID verplicht (een getal). Het scriptadres staat vast en wordt ter informatie getoond, omdat Siteimprove een vaste online dienst is.
+
+   .. warning:: **Schakel eerst "Cookieless Tracking" in het Siteimprove-account in** (Analytics, Analytics Settings, Cookieless Tracking, Enable). Het Burgerportaal kan dit niet afdwingen: zonder deze instelling plaatst Siteimprove cookies en is mogelijk een cookiebanner nodig.
+
+   Siteimprove is een basisimplementatie: het standaardscript wordt geladen. Zoektermen worden niet gemaskeerd en zoekopdrachten en documentdownloads worden niet apart geregistreerd. De eerste paginaweergave van het script bevat ook de zoektermen achter het vraagteken. Er is geen controle op dubbele registratie en de ingebouwde tracking van Siteimprove kan alleen in het Siteimprove-account worden aangepast.
+
 Bij het opslaan wordt gecontroleerd of de gegevens een geldig formaat hebben. Er wordt niet gecontroleerd of de instantie bereikbaar is.
 
 Als een analytics-tool is ingesteld, worden de paginaweergaven van het Burgerportaal naar die tool gestuurd:
 
 - Alle pagina's die een Burger bekijkt worden geregistreerd. Een andere zoekterm of filter op dezelfde pagina telt niet als nieuwe paginaweergave.
-- Er wordt alleen het adres van de pagina zelf doorgegeven, zonder zoektermen of andere gegevens achter het vraagteken. Dat geldt ook voor de pagina waarvandaan de Burger komt.
-- Matomo en Plausible CE worden zonder cookies gebruikt, dus een cookiebanner is hiervoor niet nodig. Links worden niet apart bijgehouden.
+- Er wordt alleen het adres van de pagina zelf doorgegeven, zonder zoektermen of andere gegevens achter het vraagteken. Dat geldt ook voor de pagina waarvandaan de Burger komt. Bij Siteimprove geldt dit niet voor de eerste paginaweergave van het script.
+- Matomo en Plausible CE worden zonder cookies gebruikt, dus een cookiebanner is hiervoor niet nodig. Links worden niet apart bijgehouden. Bij Siteimprove geldt dit alleen als "Cookieless Tracking" in het Siteimprove-account is ingeschakeld (zie hierboven).
 - De beheerschermen worden niet meegeteld.
 - Bij publicaties, documenten en onderwerpen staat in de tool de titel van het onderwerp zelf (bij Plausible is dit een aparte eigenschap ``title`` die u eerst onder Site Settings → Custom Properties moet toevoegen). Kan de publicatie, het document of het onderwerp niet geladen worden (bijvoorbeeld omdat het is verwijderd), dan staat er "Niet (meer) beschikbaar". Een adres dat bij geen enkele pagina van het portaal hoort, heet "Pagina niet gevonden".
 - Zoekopdrachten worden bij Matomo en Plausible CE apart geregistreerd: de zoekterm, de gekozen filters en het aantal resultaten. Zoektermen worden eerst gemaskeerd: 9 cijfers (zoals een BSN), e-mailadressen, telefoonnummers en postcodes met huisnummer worden vervangen door een placeholder. Dit herkent alleen bekende patronen en is niet waterdicht. Sorteren en bladeren tellen niet mee.
 - Bij Plausible CE moet u hiervoor onder Site Settings → Goals een custom event ``search`` toevoegen, en onder Site Settings → Custom Properties de eigenschappen ``query``, ``term``, ``results`` en per filter ``filter_resultTypes``, ``filter_publishers``, ``filter_informatieCategorieen``, ``filter_onderwerpen``, ``filter_gepubliceerdOpVanaf``, ``filter_gepubliceerdOpTot``, ``filter_laatstGewijzigdDatumVanaf`` en ``filter_laatstGewijzigdDatumTot``.
 - Bij Matomo moet "Site search" voor de website zijn ingeschakeld. De filters staan als categorie bij de zoekopdracht. Zoeken met alleen filters staat onder het zoekwoord "(geen zoekterm)". Matomo telt een zoekopdracht zelf ook als weergave van de zoekpagina, dus daar staan meer weergaven van die pagina dan er pagina's zijn geopend.
-- Downloads en weergaven van documenten worden bij Matomo en Plausible CE apart geregistreerd, met de titel, de bestandsnaam en het adres van het document en de publicatie. Gemeten wordt de klik op de downloadknop, niet de voltooide download: een mislukte download is niet zichtbaar. Een weergave telt pas als het PDF is geladen. Een download via een rechtstreeks adres, buiten het portaal om, wordt niet geregistreerd. Bij Siteimprove worden deze nog niet geregistreerd.
+- Downloads en weergaven van documenten worden bij Matomo en Plausible CE apart geregistreerd, met de titel, de bestandsnaam en het adres van het document en de publicatie. Gemeten wordt de klik op de downloadknop, niet de voltooide download: een mislukte download is niet zichtbaar. Een weergave telt pas als het PDF is geladen. Een download via een rechtstreeks adres, buiten het portaal om, wordt niet geregistreerd. Bij Siteimprove worden deze niet apart geregistreerd.
 - Bij Plausible CE moet u hiervoor onder Site Settings → Goals de custom events ``document_gedownload`` en ``document_bekeken`` toevoegen, en onder Site Settings → Custom Properties de eigenschappen ``titel``, ``bestandsnaam``, ``bestandstype``, ``document`` en ``publicatie``. Bij Matomo staan ze als gebeurtenissen met categorie "Document" en actie "Gedownload" of "Bekeken".
 - Als de tool niet bereikbaar is of geblokkeerd wordt, blijft het Burgerportaal gewoon werken.
 - Bij Plausible CE toont de bron van een bezoek alleen de externe bron (waar de Burger vandaan kwam); navigaties binnen het portaal hebben daar geen eigen bron.
