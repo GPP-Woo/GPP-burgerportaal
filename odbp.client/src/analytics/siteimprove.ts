@@ -12,25 +12,26 @@ export const SITEIMPROVE_URL = "https://siteimproveanalytics.com";
 export const loadSiteimprove = (accountId: string) => {
   window._sz = window._sz || [];
 
-  loadScript(`${SITEIMPROVE_URL}/js/siteanalyze_${accountId}.js`);
-
   let previousUrl = toTrackedUrl(document.referrer);
-  // The script registers the first pageview itself
-  let isFirst = true;
+  let isLoaded = false;
 
   // Always push to window._sz, since the script replaces its push method once loaded
   return {
     track: (path: string, title: string) => {
       const url = toTrackedUrl(path);
 
-      if (!isFirst) window._sz!.push(["trackdynamic", { url, ref: previousUrl, title }]);
+      if (isLoaded) {
+        window._sz!.push(["trackdynamic", { url, ref: previousUrl, title }]);
+      } else {
+        // Loaded with the first tracked page instead of at startup, so an excluded first route is never registered by the script
+        isLoaded = true;
+        loadScript(`${SITEIMPROVE_URL}/js/siteanalyze_${accountId}.js`);
+      }
 
-      isFirst = false;
       previousUrl = url;
     },
-    // The automatic pageview may have been spent on an excluded route
+    // Leaving a tracked page for an excluded route must not become the referrer
     stop: () => {
-      isFirst = false;
       previousUrl = "";
     }
   } satisfies Tracker;

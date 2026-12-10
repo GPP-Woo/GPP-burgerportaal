@@ -194,7 +194,11 @@ describe("analytics (Siteimprove)", () => {
   const dynamic = () => (window._sz ?? []).filter(([command]) => command === "trackdynamic");
 
   test("loads the script of the account from the fixed address, without a configured URL", async () => {
-    await setup(siteimprove);
+    const { go } = await setup(siteimprove);
+
+    expect(document.head.querySelector("script")).toBeNull();
+
+    await go("/");
 
     const script = document.head.querySelector("script");
 
@@ -216,12 +220,17 @@ describe("analytics (Siteimprove)", () => {
     ]);
   });
 
-  test("sends the first navigation after an excluded first page", async () => {
+  test("does not load the script on an excluded first page, but with the first tracked page", async () => {
     const { go } = await setup(siteimprove);
 
     await go("/beheer");
-    await go("/zoeken");
 
+    expect(document.head.querySelector("script")).toBeNull();
+
+    await go("/zoeken");
+    await go("/");
+
+    expect(document.head.querySelectorAll("script")).toHaveLength(1);
     expect(dynamic()).toHaveLength(1);
   });
 });

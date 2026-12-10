@@ -134,11 +134,11 @@ Een klik op een downloadknop (op de detailpagina van een publicatie of een docum
 
 Siteimprove is bewust een basisimplementatie, zonder de maatregelen die voor Matomo en Plausible CE gelden:
 
-- Het portaal laadt het standaardscript van het account (`js/siteanalyze_<account-ID>.js`). Het script registreert de eerste paginaweergave zelf, **inclusief queryparameters en hash**. Voor volgende navigaties binnen het portaal stuurt het portaal een `trackdynamic` met alleen het pad (ook voor de referrer), omdat het script een single-page-applicatie anders niet volgt.
-- Er is **geen masking** van zoektermen en geen aparte zoek- of documentmeting (`trackSearch` en `trackDocument` doen niets). Zoektermen in de URL van de eerste paginaweergave kunnen dus bij Siteimprove terechtkomen.
+- Het portaal laadt het standaardscript van het account (`js/siteanalyze_<account-ID>.js`). Het script registreert de eerste paginaweergave zelf, **inclusief queryparameters en hash**: komt een bezoeker binnen via een link met parameters (bijvoorbeeld een gedeelde zoekopdracht), dan gaan die ongemaskeerd naar Siteimprove. Voor volgende navigaties binnen het portaal stuurt het portaal een `trackdynamic` met alleen het pad (ook voor de referrer), omdat het script een single-page-applicatie anders niet volgt.
+- Er is **geen masking** van zoektermen en geen aparte zoek- of documentmeting (`trackSearch` en `trackDocument` doen niets; downloads worden door het script zelf bijgehouden, zie hieronder). Siteimprove meet daardoor alleen paginaweergaven: alleen het openen van de zoekpagina is zichtbaar, niet wat er daar wordt gezocht of gefilterd (termen, filters, aantallen), omdat wijzigingen van alleen de zoekopdracht geen nieuwe paginaweergave zijn. Zoektermen in de URL waarmee een bezoeker binnenkomt (deeplink) kunnen dus wel bij Siteimprove terechtkomen.
 - Er wordt niet gecontroleerd op dubbele registratie.
 - Het standaardscript van Siteimprove houdt zelf klikken op links en downloads bij. Het portaal schakelt dit niet uit en kan dat ook niet: dit is alleen aan te passen in het Siteimprove-account.
-- Het script wordt bij het openen van het portaal geladen, ook als dat via een beheerscherm gebeurt. Navigaties naar beheerschermen worden daarna niet meer meegestuurd. De eerste paginaweergave van het script zelf kan het portaal niet onderdrukken.
+- Het script wordt pas geladen bij de eerste paginaweergave die wel gemeten mag worden. Opent een bezoeker het portaal via een beheerscherm, dan wordt het script dus niet geladen. Navigeert de bezoeker daarna naar een publieke pagina, dan laadt het script daar en registreert het die pagina zelf.
 - Het scriptadres en de dataverzending (`*.siteimproveanalytics.io`) worden automatisch aan de Content Security Policy toegevoegd.
 
 Zie de [handleiding](docs/handleiding/index.rst) voor het instellen van analytics via de beheeromgeving.
