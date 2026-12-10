@@ -51,7 +51,7 @@
   .gpp-woo-link--icon {
     display: inline-flex;
     align-items: center;
-    gap: var(--utrecht-button-icon-gap);
+    gap: var(--utrecht-button-column-gap);
 
     .utrecht-article & {
       --utrecht-icon-size: 0.75rem;
