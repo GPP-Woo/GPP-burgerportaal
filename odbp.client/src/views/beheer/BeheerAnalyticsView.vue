@@ -34,7 +34,23 @@
     </utrecht-form-field>
 
     <template v-if="analytics.tool !== 'None'">
-      <utrecht-form-field>
+      <utrecht-form-field v-if="analytics.tool === 'Siteimprove'">
+        <utrecht-form-label for="analytics-url">Scriptadres</utrecht-form-label>
+
+        <utrecht-textbox
+          id="analytics-url"
+          :model-value="SITEIMPROVE_URL"
+          disabled
+          aria-describedby="analytics-url-hint"
+        />
+
+        <utrecht-paragraph id="analytics-url-hint"
+          >Siteimprove is een vaste online dienst, dit adres staat vast en kan niet worden
+          aangepast.</utrecht-paragraph
+        >
+      </utrecht-form-field>
+
+      <utrecht-form-field v-else>
         <utrecht-form-label for="analytics-url"
           >URL van de {{ analytics.tool }}-instantie</utrecht-form-label
         >
@@ -54,8 +70,8 @@
         >
       </utrecht-form-field>
 
-      <utrecht-form-field v-if="analytics.tool === 'Matomo'">
-        <utrecht-form-label for="analytics-identifier">Site-ID</utrecht-form-label>
+      <utrecht-form-field v-if="analytics.tool === 'Matomo' || analytics.tool === 'Siteimprove'">
+        <utrecht-form-label for="analytics-identifier">{{ numericId.label }}</utrecht-form-label>
 
         <utrecht-textbox
           id="analytics-identifier"
@@ -65,9 +81,7 @@
           aria-describedby="analytics-identifier-error"
         />
 
-        <span id="analytics-identifier-error" class="form-error"
-          >Het site-ID is verplicht en moet een getal zijn.</span
-        >
+        <span id="analytics-identifier-error" class="form-error">{{ numericId.error }}</span>
       </utrecht-form-field>
 
       <utrecht-form-field v-else>
@@ -87,6 +101,14 @@
           van Plausible.</span
         >
       </utrecht-form-field>
+
+      <utrecht-paragraph v-if="analytics.tool === 'Siteimprove'"
+        ><strong
+          >Let op: schakel eerst "Cookieless Tracking" in het Siteimprove-account in (Analytics
+          Settings). Het portaal kan dit niet afdwingen: zonder deze instelling plaatst Siteimprove
+          cookies.</strong
+        ></utrecht-paragraph
+      >
     </template>
 
     <utrecht-form-field class="form-actions">
@@ -109,9 +131,10 @@ import { useCloned } from "@vueuse/core";
 import { useFetchApi } from "@/api";
 import SimpleSpinner from "@/components/SimpleSpinner.vue";
 import UtrechtAlert from "@/components/UtrechtAlert.vue";
+import { SITEIMPROVE_URL } from "@/analytics/siteimprove";
 
 type Analytics = {
-  tool: "None" | "Matomo" | "Plausible";
+  tool: "None" | "Matomo" | "Plausible" | "Siteimprove";
   url: string;
   identifier: string;
 };
@@ -119,8 +142,15 @@ type Analytics = {
 const toolOptions = [
   { label: "Geen", value: "None" },
   { label: "Matomo", value: "Matomo" },
-  { label: "Plausible CE", value: "Plausible" }
+  { label: "Plausible CE", value: "Plausible" },
+  { label: "Siteimprove", value: "Siteimprove" }
 ];
+
+const numericId = computed(() =>
+  analytics.value?.tool === "Siteimprove"
+    ? { label: "Account-ID", error: "Het account-ID is verplicht en moet een getal zijn." }
+    : { label: "Site-ID", error: "Het site-ID is verplicht en moet een getal zijn." }
+);
 
 const DEFAULT_ERROR = "Er is een fout opgetreden.";
 
