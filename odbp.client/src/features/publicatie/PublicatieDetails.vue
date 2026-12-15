@@ -337,5 +337,6 @@ const publicatieRows = computed<PublicatieRow[]>(() => [
   --utrecht-button-padding-block-end: 0;
   --utrecht-button-padding-inline-start: 0;
   --utrecht-button-padding-inline-end: 0;
+  --utrecht-button-font-weight: normal;
 }
 </style>

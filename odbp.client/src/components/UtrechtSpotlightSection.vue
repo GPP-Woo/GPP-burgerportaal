@@ -18,6 +18,7 @@
     --utrecht-spotlight-section-padding-block-start
   );
 
+  display: block;
   margin-inline-end: calc(-1 * var(--utrecht-page-margin-inline-end));
   margin-inline-start: calc(-1 * var(--utrecht-page-margin-inline-start));
 }

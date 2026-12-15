@@ -86,6 +86,7 @@ const getBucketRef = (bucket: Bucket | ResultTypeBucket) =>
   --utrecht-button-min-block-size: var(--gpp-woo-search-buckets-info-button-size);
   --utrecht-button-min-inline-size: var(--gpp-woo-search-buckets-info-button-size);
   --utrecht-button-inline-size: var(--gpp-woo-search-buckets-info-button-size);
+  --utrecht-button-font-weight: var(--gpp-woo-search-buckets-info-button-font-weight);
 
   font-size: var(--gpp-woo-search-buckets-info-font-size);
   block-size: var(--gpp-woo-search-buckets-info-button-size);
