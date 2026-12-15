@@ -153,7 +153,7 @@ Dankzij NLDS kunnen verschillende installaties van het Burgerportaal eenvoudig w
 
 ### Implementatie op basis van Utrecht Design System
 
-Op dit moment is de implementatie gebaseerd op alleen het Utrecht Design System, een specifieke variant van NLDS. Voor een correcte weergave en de beste resultaten moeten ten minste de Brand en Common tokens correct ingevuld zijn.
+Op dit moment is de implementatie gebaseerd op alleen het Utrecht Design System, een specifieke variant van NLDS: `@utrecht/component-library-css` 9 en `@utrecht/design-tokens` 8. Voor een correcte weergave en de beste resultaten moeten ten minste de Brand en Common tokens correct ingevuld zijn. Wijzigingen in tokens bij een upgrade van deze packages staan in de release notes.
 
 ### Gebruikte CSS-componenten
 
