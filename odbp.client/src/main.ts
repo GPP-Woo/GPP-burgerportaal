@@ -1,3 +1,4 @@
+import "@utrecht/design-tokens/dist/font-family.js";
 import "./assets/main.scss";
 
 import { createApp } from "vue";

@@ -51,6 +51,7 @@
   --gpp-woo-search-buckets-info-button-size: calc(
     var(--utrecht-document-line-height) * var(--gpp-woo-search-buckets-info-font-size)
   );
+  --gpp-woo-search-buckets-info-button-font-weight: normal;
 
   --gpp-woo-search-result-list-item-margin-block: 0;
   --gpp-woo-search-result-list-heading-3-margin-block-end: var(
@@ -60,13 +61,17 @@
     --utrecht-heading-3-margin-block-start
   );
   --gpp-woo-search-result-list-paragraph-has-time-font-size: var(
-    --utrecht-typography-scale-xs-font-size
+    --utrecht-typography-scale-xs-font-size,
+    var(--utrecht-typography-scale-sm-font-size)
   );
 
   --gpp-woo-meta-data-list-margin-block: 0;
   --gpp-woo-meta-data-list-column-gap: var(--utrecht-space-inline-xs);
   --gpp-woo-meta-data-list-row-gap: var(--utrecht-space-inline-2xs);
-  --gpp-woo-meta-data-list-item-font-size: var(--utrecht-typography-scale-xs-font-size);
+  --gpp-woo-meta-data-list-item-font-size: var(
+    --utrecht-typography-scale-xs-font-size,
+    var(--utrecht-typography-scale-sm-font-size)
+  );
   --gpp-woo-meta-data-list-item-category-border-bottom: 1px dotted rgb(170, 170, 170);
 
   // gpp-woo-topic-detail
