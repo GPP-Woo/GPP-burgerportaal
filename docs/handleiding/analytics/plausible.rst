@@ -56,7 +56,7 @@ IP-adres
 Plausible CE ontvangt bij elk verzoek het IP-adres van de burger, zie :ref:`handleiding_analytics_ip`. Volgens de documentatie van Plausible gebeurt daarmee het volgende:
 
 - Om unieke bezoekers te tellen, berekent Plausible een code uit het IP-adres en de user-agent, samen met de domeinnaam van de website en een geheime waarde die elke dag verandert. Plausible CE bewaart de geheime waarde van de vorige dag nog even, zodat een bezoek dat over middernacht heen loopt als één bezoek telt, en verwijdert de geheime waarden na maximaal 48 uur. Volgens Plausible is de code daarna niet meer aan een bezoeker te koppelen.
-- Het IP-adres wordt ook gebruikt om de locatie van het bezoek te bepalen. Standaard is dat alleen het land. Is in de configuratie van Plausible CE een licentiesleutel van MaxMind (``MAXMIND_LICENSE_KEY``) ingesteld, dan ook de regio en plaats.
+- Het IP-adres wordt ook gebruikt om de locatie van het bezoek te bepalen. De standaard meegeleverde database bevat alleen landen. Met een andere geolocatiedatabase, bijvoorbeeld MaxMind GeoLite2-City, kunnen ook regio en plaats worden bepaald. Welke gegevens beschikbaar zijn, hangt af van de gebruikte database en editie.
 - Het IP-adres en de user-agent zelf worden niet in de statistieken opgeslagen.
 
 Zie het `gegevensbeleid van Plausible <https://plausible.io/data-policy>`_ en de `uitleg over de configuratie van Plausible CE <https://github.com/plausible/community-edition/wiki/configuration#ip-geolocation>`_.
@@ -64,7 +64,7 @@ Zie het `gegevensbeleid van Plausible <https://plausible.io/data-policy>`_ en de
 In Plausible CE is hiervoor geen instelling nodig. Controleer wel:
 
 - dat een officiële versie van Plausible CE wordt gebruikt, zonder eigen aanpassingen in de verwerking van het IP-adres;
-- of de MaxMind-licentiesleutel is ingesteld, omdat dat bepaalt hoe nauwkeurig de locatie is (vermeld dit in de privacyverklaring);
+- welke geolocatiedatabase de instantie gebruikt: controleer ``IP_GEOLOCATION_DB`` en, bij gebruik van de MaxMind-downloadfunctie, ``MAXMIND_LICENSE_KEY`` en ``MAXMIND_EDITION``. Vermeld de daadwerkelijk verzamelde locatiegegevens in de privacyverklaring;
 - of de webserver of reverse proxy van Plausible CE het volledige IP-adres in logbestanden bewaart. Dat regelt de organisatie buiten Plausible CE.
 
 Bewaartermijn
