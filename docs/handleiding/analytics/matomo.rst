@@ -63,7 +63,9 @@ Bewaart de webserver of reverse proxy van Matomo het volledige IP-adres in de lo
 Bewaartermijn
 -------------
 
-Stel in hoe lang de ruwe gegevens van bezoeken worden bewaard via Administratie → Privacy → Data anonimiseren → Verwijder regelmatig oude onbewerkte gegevens. Vermeld deze bewaartermijn in de privacyverklaring. Zie de `uitleg van Matomo over het verwijderen van oude gegevens <https://matomo.org/faq/general/configure-data-retention/>`_.
+Stel in hoe lang de ruwe gegevens van bezoeken worden bewaard via Administratie → Privacy → Data anonimiseren → Verwijder regelmatig oude onbewerkte gegevens.
+
+Stel daarnaast in hetzelfde scherm de bewaartermijn voor geaggregeerde rapporten in: die worden niet verwijderd door het verwijderen van ruwe gegevens en kunnen nog zoektermen en gebeurtenisnamen bevatten. Controleer ook welke rapporten van verwijdering worden uitgezonderd. Vermeld de bewaartermijnen voor beide soorten gegevens in de privacyverklaring en pas de voorbeeldtekst aan als die verschillen. Zie de `uitleg van Matomo over het verwijderen van oude gegevens <https://matomo.org/faq/general/configure-data-retention/>`_.
 
 Wat staat waar in Matomo?
 -------------------------
