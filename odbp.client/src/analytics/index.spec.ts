@@ -27,6 +27,7 @@ const setup = async (analytics: unknown = matomo, referrer = "") => {
   vi.resetModules();
   window._paq = undefined;
   window.plausible = undefined;
+  window._sz = undefined;
   document.head.innerHTML = "";
   Object.defineProperty(document, "referrer", { value: referrer, configurable: true });
 
@@ -184,6 +185,53 @@ describe("analytics (Plausible)", () => {
 
     expect(pageviews()).toHaveLength(2);
     expect(window.plausible?.o?.transformRequest?.({ n: "pageview", u: ignored.u })).toBeNull();
+  });
+});
+
+describe("analytics (Siteimprove)", () => {
+  const siteimprove = { tool: "Siteimprove", url: null, identifier: "1234567" } as const;
+
+  const dynamic = () => (window._sz ?? []).filter(([command]) => command === "trackdynamic");
+
+  test("loads the script of the account from the fixed address, without a configured URL", async () => {
+    const { go } = await setup(siteimprove);
+
+    expect(document.head.querySelector("script")).toBeNull();
+
+    await go("/");
+
+    const script = document.head.querySelector("script");
+
+    expect(script?.src).toBe("https://siteimproveanalytics.com/js/siteanalyze_1234567.js");
+    expect(script?.async).toBe(true);
+  });
+
+  test("leaves the first pageview to the script and sends later navigations with only the path", async () => {
+    const { go } = await setup(siteimprove);
+
+    await go("/");
+    await go("/zoeken?query=jansen#resultaten");
+
+    expect(dynamic()).toEqual([
+      [
+        "trackdynamic",
+        { url: `${window.location.origin}/zoeken`, ref: `${window.location.origin}/`, title: "" }
+      ]
+    ]);
+  });
+
+  test("does not load the script on an excluded first page, but with the first tracked page", async () => {
+    const { go } = await setup(siteimprove);
+
+    await go("/beheer");
+
+    expect(document.head.querySelector("script")).toBeNull();
+
+    await go("/zoeken");
+    await go("/");
+
+    expect(document.head.querySelectorAll("script")).toHaveLength(1);
+    expect(dynamic()).toHaveLength(1);
   });
 });
 

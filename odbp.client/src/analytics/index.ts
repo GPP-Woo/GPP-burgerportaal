@@ -5,6 +5,7 @@ import type { DocumentEvent } from "./document";
 import { loadMatomo } from "./matomo";
 import { loadPlausible } from "./plausible";
 import { maskSearchTerm, type SearchEvent } from "./search";
+import { loadSiteimprove } from "./siteimprove";
 import type { Tracker } from "./utils";
 
 let tracker: Tracker | undefined;
@@ -19,10 +20,12 @@ export const trackSearch = (event: SearchEvent) =>
 export const trackDocument = (event: DocumentEvent) => tracker?.document?.(event);
 
 export const initAnalytics = (router: Router, analytics: Resources["analytics"]) => {
-  if (!analytics?.url || !analytics.identifier) return;
+  if (!analytics?.identifier) return;
 
   try {
-    if (analytics.tool === "Matomo") tracker = loadMatomo(analytics.url, analytics.identifier);
+    if (analytics.tool === "Siteimprove") tracker = loadSiteimprove(analytics.identifier);
+    else if (!analytics.url) return;
+    else if (analytics.tool === "Matomo") tracker = loadMatomo(analytics.url, analytics.identifier);
     else if (analytics.tool === "Plausible")
       tracker = loadPlausible(analytics.url, analytics.identifier);
     else return;
