@@ -69,34 +69,7 @@ Alle URL's moeten beginnen met `https://`. Als een link niet is ingesteld, wordt
 
 ### Analytics
 
-De analytics-tool kan worden ingesteld via de beheeromgeving. Er kan gekozen worden uit:
-
-| Keuze        | Gebruik                                    |
-| :----------- | :----------------------------------------- |
-| Geen         | Er wordt geen analytics-tool gebruikt      |
-| Matomo       | Gegevens worden naar Matomo gestuurd       |
-| Plausible CE | Gegevens worden naar Plausible CE gestuurd |
-| Siteimprove  | Gegevens worden naar Siteimprove gestuurd  |
-
-Bij Matomo zijn de volgende gegevens verplicht:
-
-| Veld                        | Eisen                                                                                                   |
-| :-------------------------- | :------------------------------------------------------------------------------------------------------ |
-| URL van de Matomo-instantie | Moet beginnen met `https://`, een domeinnaam bevatten (geen IP-adres) en zonder gebruikersgegevens zijn |
-| Site-ID                     | Een getal                                                                                               |
-
-Bij Plausible CE zijn de volgende gegevens verplicht:
-
-| Veld                           | Eisen                                                                                                                              |
-| :----------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
-| URL van de Plausible-instantie | Moet beginnen met `https://`, een domeinnaam bevatten (geen IP-adres) en zonder gebruikersgegevens zijn                            |
-| Script-ID                      | De bestandsnaam van het Plausible-script zonder `.js`: begint met `pa-`, gevolgd door letters, cijfers, `_` of `-` (`pa-AbC123`)   |
-
-Het script-ID staat in het snippet dat Plausible geeft (`.../js/pa-AbC123.js`) en is gekoppeld aan de website in Plausible. Dit vereist een Plausible CE-versie met deze scripts.
-
-Bij Siteimprove is alleen het account-ID verplicht (een getal). Er is geen URL-veld: Siteimprove is een vaste online dienst en het scriptadres (`https://siteimproveanalytics.com`) staat vast in de code. Het beheerscherm toont dit adres alleen ter informatie.
-
-Er wordt alleen gevalideerd of de gegevens een geldig formaat hebben, niet of de instantie bereikbaar is. Wordt "Geen" gekozen, dan worden de eerder opgeslagen gegevens verwijderd. Wijzigingen kunnen tot enkele minuten duren voordat ze overal doorwerken. Een bezoeker die het portaal al open heeft, behoudt de oude instelling en een reeds geladen trackingscript blijft actief tot de volgende volledige paginalading (verversen of opnieuw openen van het portaal). Houd hier rekening mee als de analytics-tool om privacyredenen wordt ontkoppeld.
+De analytics-tool (Matomo, Plausible CE of Siteimprove) wordt ingesteld via de beheeromgeving. Welke velden er zijn, wat de organisatie in de tool moet inrichten, welke gegevens er naar de tool gaan en voorbeeldteksten voor de privacyverklaring staan in de [handleiding over analytics](docs/handleiding/analytics/index.rst). Hieronder staat de technische werking.
 
 #### Paginaweergaven (Matomo en Plausible CE)
 
@@ -115,7 +88,7 @@ Naast de paginaweergave wordt een zoekopdracht op `/zoeken` als aparte meting ve
 - Een zoekopdracht telt bij elke wijziging van de zoekterm of de filters. Sorteren en bladeren tellen niet. Een lege zoekpagina (geen term en geen filters) is alleen een paginaweergave. Een reload, gedeelde link of terug-navigatie bouwt de view opnieuw op en telt opnieuw. Op de onderwerppagina, bij een fout en bij een afgebroken zoekopdracht wordt niets verstuurd.
 - De zoekterm wordt vóór verzending gemaskeerd (`maskSearchTerm`): 9 cijfers (met of zonder scheidingstekens), e-mailadressen, telefoonnummers en postcodes met huisnummer worden vervangen door een placeholder. Alleen het herkende deel wordt vervangen, de term wordt op 200 tekens afgekapt. De herkenning werkt op patronen en is dus niet waterdicht.
 - Plausible CE: custom event `search` met de properties `query` (volledige zoekopdracht, bijvoorbeeld `jansen | publishers: Gemeente`), `term`, `results` en `filter_<filter>`. Het goal `search` (custom event) en deze properties moeten in Plausible eerst onder Site Settings worden toegevoegd.
-- Matomo: `trackSiteSearch` met de gemaskeerde term, de filters als categorie (`publishers: Gemeente | resultTypes: Document`) en het aantal resultaten. Zoeken met alleen filters krijgt het keyword `(geen zoekterm)`. De pageview van `/zoeken` blijft bestaan, maar Matomo telt een site search zelf ook als weergave. Site search moet mogelijk in Matomo voor de site zijn ingeschakeld.
+- Matomo: `trackSiteSearch` met de gemaskeerde term, de filters als categorie (`publishers: Gemeente | resultTypes: Document`) en het aantal resultaten. Zoeken met alleen filters krijgt het keyword `(geen zoekterm)`. De pageview van `/zoeken` wordt alleen verstuurd bij navigatie naar die pagina; een site search telt in Matomo niet als pageview. Site search moet mogelijk in Matomo voor de site zijn ingeschakeld.
 
 #### Documentdownloads en -weergaven (Matomo en Plausible CE)
 
@@ -141,7 +114,7 @@ Siteimprove is bewust een basisimplementatie, zonder de maatregelen die voor Mat
 - Het script wordt pas geladen bij de eerste meetbare pagina, dus niet als de bezoeker via een beheerscherm binnenkomt. Navigeert een bezoeker van een publieke pagina naar een beheerscherm terwijl het script nog laadt, dan kan het script dat beheerscherm als eerste paginaweergave registreren; dat kan het portaal niet voorkomen.
 - Het scriptadres en de dataverzending (`*.siteimproveanalytics.io`) worden automatisch aan de Content Security Policy toegevoegd.
 
-Zie de [handleiding](docs/handleiding/index.rst) voor het instellen van analytics via de beheeromgeving.
+Zie de [handleiding over analytics](docs/handleiding/analytics/index.rst) voor het instellen van analytics via de beheeromgeving.
 
 ## Cross-Origin Resource Sharing (CORS) en Cross-Origin-Embedder-Policy (COEP)
 
